@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ingredientes farmacéuticos activos – Dashboard OPS/CEPAL</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link href="../site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="../site_libs/plotly-binding-4.12.0/plotly.js"></script>
+
+<script src="../site_libs/typedarray-0.1/typedarray.min.js"></script>
+
+<script src="../site_libs/jquery-3.5.1/jquery.min.js"></script>
+
+<link href="../site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="../site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+<link href="../site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="../site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+<script src="../site_libs/core-js-2.5.3/shim.min.js"></script>
+
+<script src="../site_libs/react-18.2.0/react.min.js"></script>
+
+<script src="../site_libs/react-18.2.0/react-dom.min.js"></script>
+
+<script src="../site_libs/reactwidget-2.0.0/react-tools.js"></script>
+
+<link href="../site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+
+<script src="../site_libs/reactable-binding-0.4.5/reactable.js"></script>
+
+<link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+
+<link rel="stylesheet" href="category-page.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Dashboard OPS/CEPAL</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Presentación</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../dashboard/panorama-regional.html"> 
+<span class="menu-text">Panorama regional</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tecnologías-sanitarias" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tecnologías sanitarias</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-tecnologías-sanitarias">    
+        <li class="dropdown-header">── Medicamentos, vacunas y otros ──</li>
+        <li>
+    <a class="dropdown-item" href="../dashboard/medicamentos.html">
+ <span class="dropdown-text">Medicamentos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/vacunas-humanas.html">
+ <span class="dropdown-text">Vacunas (humanas)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/celulas-tejidos.html">
+ <span class="dropdown-text">Células, tejidos y sustancias terapéuticas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/hemoderivados.html">
+ <span class="dropdown-text">Sangre, inmunoglobulinas y antisueros</span></a>
+  </li>  
+        <li class="dropdown-header">── Dispositivos médicos ──</li>
+        <li>
+    <a class="dropdown-item" href="../dashboard/dispositivos-medicos-todos.html">
+ <span class="dropdown-text">Dispositivos médicos (todos)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/diagnostico-in-vitro.html">
+ <span class="dropdown-text">Dispositivos de diagnóstico in vitro y laboratorio</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/cuidado-de-heridas-y-dispositivos-proteccion.html">
+ <span class="dropdown-text">Cuidado de heridas y dispositivos de protección</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/dispositivos-cardiovasculares.html">
+ <span class="dropdown-text">Dispositivos cardiovasculares</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/diagnostico-por-imagen.html">
+ <span class="dropdown-text">Dispositivos de diagnóstico por imagen</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/dispositivos-esterilizacion.html">
+ <span class="dropdown-text">Dispositivos de esterilización y desinfección</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/dispositivos-odontologicos.html">
+ <span class="dropdown-text">Dispositivos odontológicos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/dispositivos-rehabilitacion.html">
+ <span class="dropdown-text">Dispositivos para rehabilitación y asistencia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/dispositivos-quirurgicos.html">
+ <span class="dropdown-text">Dispositivos quirúrgicos e invasivos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/equipos-diagnostico.html">
+ <span class="dropdown-text">Equipos de diagnóstico y monitoreo</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/equipos-laboratorio.html">
+ <span class="dropdown-text">Equipos de laboratorio</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/equipos-terapeuticos.html">
+ <span class="dropdown-text">Equipos terapéuticos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/insumos-medicos-y-suministros.html">
+ <span class="dropdown-text">Insumos médicos y suministros para pacientes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../dashboard/mobiliario-medico.html">
+ <span class="dropdown-text">Mobiliario médico y elementos de soporte</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-insumos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Insumos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-insumos">    
+        <li>
+    <a class="dropdown-item" href="../dashboard/ifas.html">
+ <span class="dropdown-text">Ingredientes farmacéuticos activos</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#panorama-regional" id="toc-panorama-regional" class="nav-link active" data-scroll-target="#panorama-regional">Panorama regional</a></li>
+  <li><a href="#participación-de-alc-en-las-exportaciones-mundiales" id="toc-participación-de-alc-en-las-exportaciones-mundiales" class="nav-link" data-scroll-target="#participación-de-alc-en-las-exportaciones-mundiales">1. Participación de ALC en las exportaciones mundiales</a></li>
+  <li><a href="#estructura-regional-de-las-exportaciones-mundiales" id="toc-estructura-regional-de-las-exportaciones-mundiales" class="nav-link" data-scroll-target="#estructura-regional-de-las-exportaciones-mundiales">2. Estructura regional de las exportaciones mundiales</a></li>
+  <li><a href="#exportaciones-importaciones-y-balance-de-alc" id="toc-exportaciones-importaciones-y-balance-de-alc" class="nav-link" data-scroll-target="#exportaciones-importaciones-y-balance-de-alc">3. Exportaciones, importaciones y balance de ALC</a></li>
+  <li><a href="#países-alc-con-mayor-comercio" id="toc-países-alc-con-mayor-comercio" class="nav-link" data-scroll-target="#países-alc-con-mayor-comercio">4. Países ALC con mayor comercio</a></li>
+  <li><a href="#resultados-por-país" id="toc-resultados-por-país" class="nav-link" data-scroll-target="#resultados-por-país">5. Resultados por país</a></li>
+  <li><a href="#origen-y-destino-regional-del-comercio" id="toc-origen-y-destino-regional-del-comercio" class="nav-link" data-scroll-target="#origen-y-destino-regional-del-comercio">6. Origen y destino regional del comercio</a></li>
+  <li><a href="#comercio-intrarregional" id="toc-comercio-intrarregional" class="nav-link" data-scroll-target="#comercio-intrarregional">7. Comercio intrarregional</a>
+  <ul class="collapse">
+  <li><a href="#principales-flujos-intrarregionales" id="toc-principales-flujos-intrarregionales" class="nav-link" data-scroll-target="#principales-flujos-intrarregionales">Principales flujos intrarregionales</a></li>
+  </ul></li>
+  <li><a href="#productos-exportados-por-país-de-origen" id="toc-productos-exportados-por-país-de-origen" class="nav-link" data-scroll-target="#productos-exportados-por-país-de-origen">8. Productos exportados por país de origen</a></li>
+  <li><a href="#notas-metodológicas" id="toc-notas-metodológicas" class="nav-link" data-scroll-target="#notas-metodológicas">Notas metodológicas</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Ingredientes farmacéuticos activos</h1>
+<p class="subtitle lead">Comercio internacional en América Latina y el Caribe</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="panorama-regional" class="level2">
+<h2 class="anchored" data-anchor-id="panorama-regional">Panorama regional</h2>
+<div class="dashboard-card-grid">
+<div class="dashboard-card">
+<span class="dashboard-card-label">Exportaciones ALC</span>
+<h3 class="anchored">US$ 633,0 millones</h3>
+<p>2025</p>
+</div>
+<div class="dashboard-card">
+<span class="dashboard-card-label">Importaciones ALC</span>
+<h3 class="anchored">US$ 6.947,4 millones</h3>
+<p>2025</p>
+</div>
+<div class="dashboard-card">
+<span class="dashboard-card-label">Balance comercial</span>
+<h3 class="anchored">-US$ 6.314,4 millones</h3>
+<p>Exportaciones menos importaciones</p>
+</div>
+<div class="dashboard-card">
+<span class="dashboard-card-label">Participación mundial de ALC</span>
+<h3 class="anchored">0,4%</h3>
+<p>2025</p>
+</div>
+</div>
+<div class="dashboard-card">
+<p>En 2025, América Latina y el Caribe exportó US$ 633,0 millones e importó US$ 6.947,4 millones en Ingredientes farmacéuticos activos, con un balance comercial de -US$ 6.314,4 millones. Entre los países de la región, el mayor exportador fue Brasil (US$ 353,0 millones) y el mayor importador fue Brasil (US$ 3.763,6 millones). En el comercio agregado de la región, el principal destino regional de las exportaciones fue América Latina y el Caribe y el principal origen de las importaciones fue Asia oriental y el Pacífico.</p>
+</div>
+</section>
+<section id="participación-de-alc-en-las-exportaciones-mundiales" class="level2">
+<h2 class="anchored" data-anchor-id="participación-de-alc-en-las-exportaciones-mundiales">1. Participación de ALC en las exportaciones mundiales</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-b5c7895af98c347c8e94" style="width:100%;height:510px;"></div>
+<script type="application/json" data-for="htmlwidget-b5c7895af98c347c8e94">{"x":{"visdat":{"74ac4e1c3adb":["function () ","plotlyVisDat"]},"cur_data":"74ac4e1c3adb","attrs":{"74ac4e1c3adb":{"x":{},"y":{},"mode":"lines+markers","text":{},"hovertemplate":"%{text}<extra><\/extra>","line":{"color":"#1B9E77","width":2.5},"marker":{"color":"#1B9E77","size":7},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":45,"l":70,"t":85,"r":25},"title":{"text":"Participación de ALC en las exportaciones mundiales<br><sup>Ingredientes farmacéuticos activos<\/sup>","x":0.5,"xanchor":"center"},"xaxis":{"domain":[0,1],"automargin":true,"title":"","tickmode":"array","tickvals":[2005,2010,2015,2020,2025]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Participación en exportaciones mundiales","range":[0,0.075797005118871247],"tickformat":".1%"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[0.010134321744255501,0.020944463261941083,0.056399566519327711,0.047065411267096076,0.067675897427563608,0.050255700191824376,0.046290003564564336,0.025649526109744747,0.026312193183634536,0.021717261334786245,0.019901797681883819,0.015247083861276906,0.0098823019006808142,0.0073140366801020687,0.0060944123080637737,0.0075191218777498807,0.00557794098396611,0.0053267497457647819,0.0036510177280282209],"mode":"lines+markers","text":["<b>Participación ALC en 2007:<\/b> 1,0%","<b>Participación ALC en 2008:<\/b> 2,1%","<b>Participación ALC en 2009:<\/b> 5,6%","<b>Participación ALC en 2010:<\/b> 4,7%","<b>Participación ALC en 2011:<\/b> 6,8%","<b>Participación ALC en 2012:<\/b> 5,0%","<b>Participación ALC en 2013:<\/b> 4,6%","<b>Participación ALC en 2014:<\/b> 2,6%","<b>Participación ALC en 2015:<\/b> 2,6%","<b>Participación ALC en 2016:<\/b> 2,2%","<b>Participación ALC en 2017:<\/b> 2,0%","<b>Participación ALC en 2018:<\/b> 1,5%","<b>Participación ALC en 2019:<\/b> 1,0%","<b>Participación ALC en 2020:<\/b> 0,7%","<b>Participación ALC en 2021:<\/b> 0,6%","<b>Participación ALC en 2022:<\/b> 0,8%","<b>Participación ALC en 2023:<\/b> 0,6%","<b>Participación ALC en 2024:<\/b> 0,5%","<b>Participación ALC en 2025:<\/b> 0,4%"],"hovertemplate":["%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>"],"line":{"color":"#1B9E77","width":2.5},"marker":{"color":"#1B9E77","size":7,"line":{"color":"rgba(31,119,180,1)"}},"type":"scatter","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="estructura-regional-de-las-exportaciones-mundiales" class="level2">
+<h2 class="anchored" data-anchor-id="estructura-regional-de-las-exportaciones-mundiales">2. Estructura regional de las exportaciones mundiales</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-5797d80a070bb92cd40e" style="width:100%;height:650px;"></div>
+<script type="application/json" data-for="htmlwidget-5797d80a070bb92cd40e">{"x":{"visdat":{"74ac13e769fa":["function () ","plotlyVisDat"],"74ac70ec2747":["function () ","data"],"74ac2e8f35dd":["function () ","data"],"74ac33f67b4e":["function () ","data"],"74ac2748886":["function () ","data"],"74ac33b6a1b":["function () ","data"],"74ac71016841":["function () ","data"],"74ac1b7b6c":["function () ","data"],"74ac4dcd22dc":["function () ","data"],"74ac338934a6":["function () ","data"]},"cur_data":"74ac338934a6","attrs":{"74ac70ec2747":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","stackgroup":"exports","name":"No clasificada","text":{},"hovertemplate":"%{text}<extra><\/extra>","fillcolor":"#999999","line":{"color":"#999999","width":0},"inherit":true},"74ac2e8f35dd":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","stackgroup":"exports","name":"África al sur del Sahara","text":{},"hovertemplate":"%{text}<extra><\/extra>","fillcolor":"#1F78B4","line":{"color":"#1F78B4","width":0},"inherit":true},"74ac33f67b4e":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","stackgroup":"exports","name":"Asia central","text":{},"hovertemplate":"%{text}<extra><\/extra>","fillcolor":"#E6AB02","line":{"color":"#E6AB02","width":0},"inherit":true},"74ac2748886":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","stackgroup":"exports","name":"Oriente Medio, Norte de África, Afganistán y Pakistán","text":{},"hovertemplate":"%{text}<extra><\/extra>","fillcolor":"#A6761D","line":{"color":"#A6761D","width":0},"inherit":true},"74ac33b6a1b":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","stackgroup":"exports","name":"América Latina y el Caribe","text":{},"hovertemplate":"%{text}<extra><\/extra>","fillcolor":"#1B9E77","line":{"color":"#1B9E77","width":0},"inherit":true},"74ac71016841":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","stackgroup":"exports","name":"Asia meridional","text":{},"hovertemplate":"%{text}<extra><\/extra>","fillcolor":"#66A61E","line":{"color":"#66A61E","width":0},"inherit":true},"74ac1b7b6c":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","stackgroup":"exports","name":"América del Norte","text":{},"hovertemplate":"%{text}<extra><\/extra>","fillcolor":"#7570B3","line":{"color":"#7570B3","width":0},"inherit":true},"74ac4dcd22dc":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","stackgroup":"exports","name":"Asia oriental y el Pacífico","text":{},"hovertemplate":"%{text}<extra><\/extra>","fillcolor":"#E7298A","line":{"color":"#E7298A","width":0},"inherit":true},"74ac338934a6":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","stackgroup":"exports","name":"Europa","text":{},"hovertemplate":"%{text}<extra><\/extra>","fillcolor":"#D95F02","line":{"color":"#D95F02","width":0},"inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"Exportaciones mundiales, por región exportadora<br><sup>Ingredientes farmacéuticos activos<\/sup>","x":0.5,"xanchor":"center"},"xaxis":{"domain":[0,1],"automargin":true,"title":""},"yaxis":{"domain":[0,1],"automargin":true,"title":"Exportaciones","rangemode":"tozero"},"hovermode":"closest","legend":{"orientation":"h","x":0,"y":-0.20000000000000001},"showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023],"y":[1.4999999999999999e-05,0.010525,0.004385,0.0065700000000000003,0.0041619999999999999,0.002807,0.0054310000000000001,0.0099880000000000004,0.026930659999999999,0.18711712800000002,0.39108866600000003,2.108873542,0.045375905000000001,0.011634078000000001,0.068986196999999999,0.00063016800000000007],"type":"scatter","mode":"lines","stackgroup":"exports","name":"No clasificada","text":["<b>Año:<\/b> 2008<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2009<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2010<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2011<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2012<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2013<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2014<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2015<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2016<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2017<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,2 millones","<b>Año:<\/b> 2018<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,4 millones","<b>Año:<\/b> 2019<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 2,1 millones","<b>Año:<\/b> 2020<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2021<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2022<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,1 millones","<b>Año:<\/b> 2023<br><b>Región exportadora:<\/b> No clasificada<br><b>Exportaciones:<\/b> US$ 0,0 millones"],"hovertemplate":["%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>"],"fillcolor":"#999999","line":{"color":"#999999","width":0},"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[44.884662095000003,52.088000495999999,76.173840127000005,55.475973949999997,59.367862892999995,50.573102665,53.728804263000001,53.527107973999996,47.700551933999996,56.654703322000003,56.968181014999999,53.463863551999999,49.183066943999997,53.903400529999999,74.352065812000006,79.583091117000009,68.076127572000004,68.621600072000007,75.444895086000002],"type":"scatter","mode":"lines","stackgroup":"exports","name":"África al sur del Sahara","text":["<b>Año:<\/b> 2007<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 44,9 millones","<b>Año:<\/b> 2008<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 52,1 millones","<b>Año:<\/b> 2009<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 76,2 millones","<b>Año:<\/b> 2010<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 55,5 millones","<b>Año:<\/b> 2011<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 59,4 millones","<b>Año:<\/b> 2012<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 50,6 millones","<b>Año:<\/b> 2013<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 53,7 millones","<b>Año:<\/b> 2014<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 53,5 millones","<b>Año:<\/b> 2015<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 47,7 millones","<b>Año:<\/b> 2016<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 56,7 millones","<b>Año:<\/b> 2017<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 57,0 millones","<b>Año:<\/b> 2018<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 53,5 millones","<b>Año:<\/b> 2019<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 49,2 millones","<b>Año:<\/b> 2020<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 53,9 millones","<b>Año:<\/b> 2021<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 74,4 millones","<b>Año:<\/b> 2022<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 79,6 millones","<b>Año:<\/b> 2023<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 68,1 millones","<b>Año:<\/b> 2024<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 68,6 millones","<b>Año:<\/b> 2025<br><b>Región exportadora:<\/b> África al sur del Sahara<br><b>Exportaciones:<\/b> US$ 75,4 millones"],"hovertemplate":["%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>"],"fillcolor":"#1F78B4","line":{"color":"#1F78B4","width":0},"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[98.154085999999992,101.101052,96.02755599999999,97.418183999999997,103.385617,128.76518899999999,137.30367999999999,122.42809821,124.54376696999999,126.80703969999999,139.30755290000002,117.63577813200001,130.16153856,123.721980262,132.89791043699998,102.93829560500001,98.192867020000008,95.428301609999991,95.518870890000002],"type":"scatter","mode":"lines","stackgroup":"exports","name":"Asia central","text":["<b>Año:<\/b> 2007<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 98,2 millones","<b>Año:<\/b> 2008<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 101,1 millones","<b>Año:<\/b> 2009<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 96,0 millones","<b>Año:<\/b> 2010<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 97,4 millones","<b>Año:<\/b> 2011<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 103,4 millones","<b>Año:<\/b> 2012<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 128,8 millones","<b>Año:<\/b> 2013<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 137,3 millones","<b>Año:<\/b> 2014<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 122,4 millones","<b>Año:<\/b> 2015<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 124,5 millones","<b>Año:<\/b> 2016<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 126,8 millones","<b>Año:<\/b> 2017<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 139,3 millones","<b>Año:<\/b> 2018<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 117,6 millones","<b>Año:<\/b> 2019<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 130,2 millones","<b>Año:<\/b> 2020<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 123,7 millones","<b>Año:<\/b> 2021<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 132,9 millones","<b>Año:<\/b> 2022<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 102,9 millones","<b>Año:<\/b> 2023<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 98,2 millones","<b>Año:<\/b> 2024<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 95,4 millones","<b>Año:<\/b> 2025<br><b>Región exportadora:<\/b> Asia central<br><b>Exportaciones:<\/b> US$ 95,5 millones"],"hovertemplate":["%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>"],"fillcolor":"#E6AB02","line":{"color":"#E6AB02","width":0},"marker":{"color":"rgba(44,160,44,1)","line":{"color":"rgba(44,160,44,1)"}},"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[208.79920999999999,291.90577742099998,223.88258610700001,263.77910800000001,299.11969499999998,372.34025300000002,290.319747549,298.57218229700004,313.01567635999999,354.07461165899997,378.66163698499997,401.23656939999995,3515.249607704,3485.1966584180004,622.36710201999995,606.24589119500001,443.77680042200001,348.38622271599996,282.70333453000001],"type":"scatter","mode":"lines","stackgroup":"exports","name":"Oriente Medio, Norte de África, Afganistán y Pakistán","text":["<b>Año:<\/b> 2007<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 208,8 millones","<b>Año:<\/b> 2008<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 291,9 millones","<b>Año:<\/b> 2009<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 223,9 millones","<b>Año:<\/b> 2010<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 263,8 millones","<b>Año:<\/b> 2011<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 299,1 millones","<b>Año:<\/b> 2012<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 372,3 millones","<b>Año:<\/b> 2013<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 290,3 millones","<b>Año:<\/b> 2014<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 298,6 millones","<b>Año:<\/b> 2015<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 313,0 millones","<b>Año:<\/b> 2016<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 354,1 millones","<b>Año:<\/b> 2017<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 378,7 millones","<b>Año:<\/b> 2018<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 401,2 millones","<b>Año:<\/b> 2019<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 3.515,2 millones","<b>Año:<\/b> 2020<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 3.485,2 millones","<b>Año:<\/b> 2021<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 622,4 millones","<b>Año:<\/b> 2022<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 606,2 millones","<b>Año:<\/b> 2023<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 443,8 millones","<b>Año:<\/b> 2024<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 348,4 millones","<b>Año:<\/b> 2025<br><b>Región exportadora:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Exportaciones:<\/b> US$ 282,7 millones"],"hovertemplate":["%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>"],"fillcolor":"#A6761D","line":{"color":"#A6761D","width":0},"marker":{"color":"rgba(214,39,40,1)","line":{"color":"rgba(214,39,40,1)"}},"error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[508.76141919500003,1189.1558604290001,3277.7116218189999,2830.9252259989998,4866.2125085930002,4014.4453107039999,3679.5027692600002,1982.3750689819999,1925.0874757890001,1620.8714090839999,1527.2338322369999,1292.74609749,903.15623648899998,675.44785532900005,570.10544524800002,745.63644800600002,594.80628184800003,629.30072632700001,633.04954613299992],"type":"scatter","mode":"lines","stackgroup":"exports","name":"América Latina y el Caribe","text":["<b>Año:<\/b> 2007<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 508,8 millones","<b>Año:<\/b> 2008<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 1.189,2 millones","<b>Año:<\/b> 2009<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 3.277,7 millones","<b>Año:<\/b> 2010<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 2.830,9 millones","<b>Año:<\/b> 2011<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 4.866,2 millones","<b>Año:<\/b> 2012<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 4.014,4 millones","<b>Año:<\/b> 2013<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 3.679,5 millones","<b>Año:<\/b> 2014<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 1.982,4 millones","<b>Año:<\/b> 2015<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 1.925,1 millones","<b>Año:<\/b> 2016<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 1.620,9 millones","<b>Año:<\/b> 2017<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 1.527,2 millones","<b>Año:<\/b> 2018<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 1.292,7 millones","<b>Año:<\/b> 2019<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 903,2 millones","<b>Año:<\/b> 2020<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 675,4 millones","<b>Año:<\/b> 2021<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 570,1 millones","<b>Año:<\/b> 2022<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 745,6 millones","<b>Año:<\/b> 2023<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 594,8 millones","<b>Año:<\/b> 2024<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 629,3 millones","<b>Año:<\/b> 2025<br><b>Región exportadora:<\/b> América Latina y el Caribe<br><b>Exportaciones:<\/b> US$ 633,0 millones"],"hovertemplate":["%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>"],"fillcolor":"#1B9E77","line":{"color":"#1B9E77","width":0},"marker":{"color":"rgba(148,103,189,1)","line":{"color":"rgba(148,103,189,1)"}},"error_y":{"color":"rgba(148,103,189,1)"},"error_x":{"color":"rgba(148,103,189,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[1.9999999999999999e-06,0.72725799999999996,1237.2165,1529.2863659999998,1906.2820900000002,1968.6845449999998,2559.9000419999998,2443.626088,2561.024375,2518.9015343820001,2694.341309766,3076.3891920770002,3317.3812402220001,3532.3242247640001,3969.8877129890002,4418.5822933379995,4180.2826731719997,4263.3559499249995,4750.223516865999],"type":"scatter","mode":"lines","stackgroup":"exports","name":"Asia meridional","text":["<b>Año:<\/b> 2007<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 0,0 millones","<b>Año:<\/b> 2008<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 0,7 millones","<b>Año:<\/b> 2009<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 1.237,2 millones","<b>Año:<\/b> 2010<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 1.529,3 millones","<b>Año:<\/b> 2011<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 1.906,3 millones","<b>Año:<\/b> 2012<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 1.968,7 millones","<b>Año:<\/b> 2013<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 2.559,9 millones","<b>Año:<\/b> 2014<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 2.443,6 millones","<b>Año:<\/b> 2015<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 2.561,0 millones","<b>Año:<\/b> 2016<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 2.518,9 millones","<b>Año:<\/b> 2017<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 2.694,3 millones","<b>Año:<\/b> 2018<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 3.076,4 millones","<b>Año:<\/b> 2019<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 3.317,4 millones","<b>Año:<\/b> 2020<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 3.532,3 millones","<b>Año:<\/b> 2021<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 3.969,9 millones","<b>Año:<\/b> 2022<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 4.418,6 millones","<b>Año:<\/b> 2023<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 4.180,3 millones","<b>Año:<\/b> 2024<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 4.263,4 millones","<b>Año:<\/b> 2025<br><b>Región exportadora:<\/b> Asia meridional<br><b>Exportaciones:<\/b> US$ 4.750,2 millones"],"hovertemplate":["%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>"],"fillcolor":"#66A61E","line":{"color":"#66A61E","width":0},"marker":{"color":"rgba(140,86,75,1)","line":{"color":"rgba(140,86,75,1)"}},"error_y":{"color":"rgba(140,86,75,1)"},"error_x":{"color":"rgba(140,86,75,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[6905.7729639999998,6901.125188,6029.7906579999999,7084.380263,7967.0062840000001,8593.7988079999996,9003.9283450000003,7630.2958499999995,8002.0475462189997,6746.2475024859996,6542.0353945400002,6670.5314855920005,7906.4019607830005,6013.7646359310002,5748.5437672400003,6428.7512318750005,10683.098901713001,13765.70505174,22735.201036465001],"type":"scatter","mode":"lines","stackgroup":"exports","name":"América del Norte","text":["<b>Año:<\/b> 2007<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 6.905,8 millones","<b>Año:<\/b> 2008<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 6.901,1 millones","<b>Año:<\/b> 2009<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 6.029,8 millones","<b>Año:<\/b> 2010<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 7.084,4 millones","<b>Año:<\/b> 2011<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 7.967,0 millones","<b>Año:<\/b> 2012<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 8.593,8 millones","<b>Año:<\/b> 2013<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 9.003,9 millones","<b>Año:<\/b> 2014<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 7.630,3 millones","<b>Año:<\/b> 2015<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 8.002,0 millones","<b>Año:<\/b> 2016<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 6.746,2 millones","<b>Año:<\/b> 2017<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 6.542,0 millones","<b>Año:<\/b> 2018<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 6.670,5 millones","<b>Año:<\/b> 2019<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 7.906,4 millones","<b>Año:<\/b> 2020<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 6.013,8 millones","<b>Año:<\/b> 2021<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 5.748,5 millones","<b>Año:<\/b> 2022<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 6.428,8 millones","<b>Año:<\/b> 2023<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 10.683,1 millones","<b>Año:<\/b> 2024<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 13.765,7 millones","<b>Año:<\/b> 2025<br><b>Región exportadora:<\/b> América del Norte<br><b>Exportaciones:<\/b> US$ 22.735,2 millones"],"hovertemplate":["%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>"],"fillcolor":"#7570B3","line":{"color":"#7570B3","width":0},"marker":{"color":"rgba(227,119,194,1)","line":{"color":"rgba(227,119,194,1)"}},"error_y":{"color":"rgba(227,119,194,1)"},"error_x":{"color":"rgba(227,119,194,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[10341.238118000001,12225.761372999999,14099.484016999999,15726.005348283001,18066.448107949,21252.314352711001,19369.068135696998,19526.809558263998,18461.348490545002,19271.485316882001,19795.718327164002,23084.799717410999,22638.097879705998,23282.271775500001,27435.856043763,30303.220579020002,25381.656268233,25848.518451869,26057.087602706997],"type":"scatter","mode":"lines","stackgroup":"exports","name":"Asia oriental y el Pacífico","text":["<b>Año:<\/b> 2007<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 10.341,2 millones","<b>Año:<\/b> 2008<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 12.225,8 millones","<b>Año:<\/b> 2009<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 14.099,5 millones","<b>Año:<\/b> 2010<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 15.726,0 millones","<b>Año:<\/b> 2011<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 18.066,4 millones","<b>Año:<\/b> 2012<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 21.252,3 millones","<b>Año:<\/b> 2013<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 19.369,1 millones","<b>Año:<\/b> 2014<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 19.526,8 millones","<b>Año:<\/b> 2015<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 18.461,3 millones","<b>Año:<\/b> 2016<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 19.271,5 millones","<b>Año:<\/b> 2017<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 19.795,7 millones","<b>Año:<\/b> 2018<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 23.084,8 millones","<b>Año:<\/b> 2019<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 22.638,1 millones","<b>Año:<\/b> 2020<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 23.282,3 millones","<b>Año:<\/b> 2021<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 27.435,9 millones","<b>Año:<\/b> 2022<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 30.303,2 millones","<b>Año:<\/b> 2023<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 25.381,7 millones","<b>Año:<\/b> 2024<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 25.848,5 millones","<b>Año:<\/b> 2025<br><b>Región exportadora:<\/b> Asia oriental y el Pacífico<br><b>Exportaciones:<\/b> US$ 26.057,1 millones"],"hovertemplate":["%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>"],"fillcolor":"#E7298A","line":{"color":"#E7298A","width":0},"marker":{"color":"rgba(127,127,127,1)","line":{"color":"rgba(127,127,127,1)"}},"error_y":{"color":"rgba(127,127,127,1)"},"error_x":{"color":"rgba(127,127,127,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[32094.211824783,36014.756846030999,33075.603652309001,32561.466010551001,38636.832947130999,43499.471831445997,44394.309741810001,45229.366250393003,41728.544637257,43940.097149679001,45604.033123143003,50089.255160925,52929.541259564001,55182.854847912,54991.576553318999,56480.335858833998,65185.565715484998,73120.404231203996,118760.656782701],"type":"scatter","mode":"lines","stackgroup":"exports","name":"Europa","text":["<b>Año:<\/b> 2007<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 32.094,2 millones","<b>Año:<\/b> 2008<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 36.014,8 millones","<b>Año:<\/b> 2009<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 33.075,6 millones","<b>Año:<\/b> 2010<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 32.561,5 millones","<b>Año:<\/b> 2011<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 38.636,8 millones","<b>Año:<\/b> 2012<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 43.499,5 millones","<b>Año:<\/b> 2013<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 44.394,3 millones","<b>Año:<\/b> 2014<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 45.229,4 millones","<b>Año:<\/b> 2015<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 41.728,5 millones","<b>Año:<\/b> 2016<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 43.940,1 millones","<b>Año:<\/b> 2017<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 45.604,0 millones","<b>Año:<\/b> 2018<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 50.089,3 millones","<b>Año:<\/b> 2019<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 52.929,5 millones","<b>Año:<\/b> 2020<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 55.182,9 millones","<b>Año:<\/b> 2021<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 54.991,6 millones","<b>Año:<\/b> 2022<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 56.480,3 millones","<b>Año:<\/b> 2023<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 65.185,6 millones","<b>Año:<\/b> 2024<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 73.120,4 millones","<b>Año:<\/b> 2025<br><b>Región exportadora:<\/b> Europa<br><b>Exportaciones:<\/b> US$ 118.760,7 millones"],"hovertemplate":["%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>","%{text}<extra><\/extra>"],"fillcolor":"#D95F02","line":{"color":"#D95F02","width":0},"marker":{"color":"rgba(188,189,34,1)","line":{"color":"rgba(188,189,34,1)"}},"error_y":{"color":"rgba(188,189,34,1)"},"error_x":{"color":"rgba(188,189,34,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="exportaciones-importaciones-y-balance-de-alc" class="level2">
+<h2 class="anchored" data-anchor-id="exportaciones-importaciones-y-balance-de-alc">3. Exportaciones, importaciones y balance de ALC</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-7f086590f28ca5e61bf2" style="width:100%;height:557px;"></div>
+<script type="application/json" data-for="htmlwidget-7f086590f28ca5e61bf2">{"x":{"data":[{"orientation":"v","width":[0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75],"base":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[508.76141919500003,1189.1558604290001,3277.7116218189999,2830.9252259989998,4866.2125085930002,4014.4453107039999,3679.5027692600002,1982.3750689819999,1925.0874757890001,1620.8714090839999,1527.2338322369999,1292.74609749,903.15623648899998,675.44785532900005,570.10544524800002,745.63644800600002,594.80628184800003,629.30072632700001,633.04954613299992],"text":["US$ 508,8 millones","US$ 1.189,2 millones","US$ 3.277,7 millones","US$ 2.830,9 millones","US$ 4.866,2 millones","US$ 4.014,4 millones","US$ 3.679,5 millones","US$ 1.982,4 millones","US$ 1.925,1 millones","US$ 1.620,9 millones","US$ 1.527,2 millones","US$ 1.292,7 millones","US$ 903,2 millones","US$ 675,4 millones","US$ 570,1 millones","US$ 745,6 millones","US$ 594,8 millones","US$ 629,3 millones","US$ 633,0 millones"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(27,158,119,0.85)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Exportaciones","legendgroup":"Exportaciones","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","mode":"","frame":null},{"orientation":"v","width":[0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75],"base":[-2177.5186509089999,-4270.1873511809999,-5190.2464117039999,-5980.7532184269994,-7944.1296055030007,-7246.8532759540003,-7322.7884134619999,-5837.5780368630003,-5756.4007567400004,-5405.9955729829999,-5180.4946039970009,-6165.5085134539995,-5469.6879250520005,-5582.4922995769994,-5832.4463598940001,-7673.0042791980004,-6134.6538912819997,-6361.2829116869998,-6947.4186485700002],"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[2177.5186509089999,4270.1873511809999,5190.2464117039999,5980.7532184269994,7944.1296055030007,7246.8532759540003,7322.7884134619999,5837.5780368630003,5756.4007567400004,5405.9955729829999,5180.4946039970009,6165.5085134539995,5469.6879250520005,5582.4922995769994,5832.4463598940001,7673.0042791980004,6134.6538912819997,6361.2829116869998,6947.4186485700002],"text":["US$ 2.177,5 millones","US$ 4.270,2 millones","US$ 5.190,2 millones","US$ 5.980,8 millones","US$ 7.944,1 millones","US$ 7.246,9 millones","US$ 7.322,8 millones","US$ 5.837,6 millones","US$ 5.756,4 millones","US$ 5.406,0 millones","US$ 5.180,5 millones","US$ 6.165,5 millones","US$ 5.469,7 millones","US$ 5.582,5 millones","US$ 5.832,4 millones","US$ 7.673,0 millones","US$ 6.134,7 millones","US$ 6.361,3 millones","US$ 6.947,4 millones"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(217,95,2,0.85)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Importaciones","legendgroup":"Importaciones","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","mode":"","frame":null},{"x":[2005.6875,2026.3125],"y":[0,0],"text":"","type":"scatter","mode":"lines","line":{"width":1.5118110236220474,"color":"rgba(89,89,89,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[-1668.757231714,-3081.0314907519996,-1912.5347898850002,-3149.8279924279996,-3077.9170969100001,-3232.4079652500009,-3643.2856442020002,-3855.2029678809999,-3831.3132809509998,-3785.124163899,-3653.2607717600008,-4872.762415964,-4566.531688563,-4907.0444442479993,-5262.3409146459999,-6927.3678311920003,-5539.8476094339994,-5731.9821853599997,-6314.3691024370009],"text":["-US$ 1.668,8 millones","-US$ 3.081,0 millones","-US$ 1.912,5 millones","-US$ 3.149,8 millones","-US$ 3.077,9 millones","-US$ 3.232,4 millones","-US$ 3.643,3 millones","-US$ 3.855,2 millones","-US$ 3.831,3 millones","-US$ 3.785,1 millones","-US$ 3.653,3 millones","-US$ 4.872,8 millones","-US$ 4.566,5 millones","-US$ 4.907,0 millones","-US$ 5.262,3 millones","-US$ 6.927,4 millones","-US$ 5.539,8 millones","-US$ 5.732,0 millones","-US$ 6.314,4 millones"],"type":"scatter","mode":"lines+markers","line":{"width":4.1574803149606305,"color":"rgba(38,38,38,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(38,38,38,1)","opacity":1,"size":8.3149606299212611,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(38,38,38,1)"}},"frame":null}],"layout":{"margin":{"t":85,"r":7.9701120797011216,"b":24.707347447073481,"l":104.40846824408473},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402243},"title":{"text":"Exportaciones, importaciones y balance comercial: América Latina y el Caribe<br><sup>Ingredientes farmacéuticos activos<\/sup>","font":{"color":"rgba(0,0,0,1)","family":"","size":19.128268991282692},"x":0.5,"xref":"paper","xanchor":"center"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[2005.6875,2026.3125],"tickmode":"array","ticktext":["2010","2015","2020","2025"],"tickvals":[2010,2015,2020,2025],"categoryorder":"array","categoryarray":["2010","2015","2020","2025"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505608,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919278,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402243}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-8584.6467112078008,5506.7296142978003],"tickmode":"array","ticktext":["-US$ 5.000 M","US$ 0 M","US$ 5.000 M"],"tickvals":[-5000,0,5000],"categoryorder":"array","categoryarray":["-US$ 5.000 M","US$ 0 M","US$ 5.000 M"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505608,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919278,"zeroline":false,"anchor":"x","title":{"text":"Millones de USD","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402243}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":12.7521793275218},"orientation":"h","x":0,"y":-0.20000000000000001,"xanchor":"center","yanchor":"top","title":{"text":"Flujo","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402243}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"74ac49127693":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"},"74ac4b788c2":{"yintercept":{}},"74ac606420aa":{"x":{},"y":{},"text":{}},"74ac69461657":{"x":{},"y":{},"text":{}}},"cur_data":"74ac49127693","visdat":{"74ac49127693":["function (y) ","x"],"74ac4b788c2":["function (y) ","x"],"74ac606420aa":["function (y) ","x"],"74ac69461657":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="países-alc-con-mayor-comercio" class="level2">
+<h2 class="anchored" data-anchor-id="países-alc-con-mayor-comercio">4. Países ALC con mayor comercio</h2>
+<p>El ranking ordena países por comercio total en el último año disponible. El punto representa el balance comercial de cada país.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-0d398722b4c88afe7391" style="width:100%;height:650px;"></div>
+<script type="application/json" data-for="htmlwidget-0d398722b4c88afe7391">{"x":{"data":[{"orientation":"h","width":[0.64999999999999858,0.64999999999999858,0.64999999999999858,0.64999999999999858,0.64999999999999858,0.64999999999999858,0.64999999999999858,0.64999999999999947,0.65000000000000036,0.65000000000000036,0.65000000000000036,0.65000000000000036,0.65000000000000036,0.65000000000000013,0.64999999999999991],"base":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"x":[352.97685300000001,97.360932000000005,99.218325029999988,21.577037310000001,18.417851080000002,13.124597359999999,3.8790679180000001,0.064708680000000005,11.740422000000001,2.5320939729999998,4.8705160000000003,2.6539285399999999,2.0972797600000002,0.71705489999999994,1.0731799999999998],"y":[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1],"text":["US$ 353,0 millones","US$ 97,4 millones","US$ 99,2 millones","US$ 21,6 millones","US$ 18,4 millones","US$ 13,1 millones","US$ 3,9 millones","US$ 0,1 millones","US$ 11,7 millones","US$ 2,5 millones","US$ 4,9 millones","US$ 2,7 millones","US$ 2,1 millones","US$ 0,7 millones","US$ 1,1 millones"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(27,158,119,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Exportaciones","legendgroup":"Exportaciones","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":[0.64999999999999858,0.64999999999999858,0.64999999999999858,0.64999999999999858,0.64999999999999858,0.64999999999999858,0.64999999999999858,0.64999999999999947,0.65000000000000036,0.65000000000000036,0.65000000000000036,0.65000000000000036,0.65000000000000036,0.65000000000000013,0.64999999999999991],"base":[-3763.6371260000001,-969.998693,-627.64045197999997,-391.92543897999997,-259.07392675400001,-192.709933648,-182.63035325999999,-162.251171035,-129.33133699999999,-69.940502610999999,-49.938498999999993,-50.313765180000004,-31.202345000000001,-28.820899130000001,-10.168681000000001],"x":[3763.6371260000001,969.998693,627.64045197999997,391.92543897999997,259.07392675400001,192.709933648,182.63035325999999,162.251171035,129.33133699999999,69.940502610999999,49.938498999999993,50.313765180000004,31.202345000000001,28.820899130000001,10.168681000000001],"y":[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1],"text":["US$ 3.763,6 millones","US$ 970,0 millones","US$ 627,6 millones","US$ 391,9 millones","US$ 259,1 millones","US$ 192,7 millones","US$ 182,6 millones","US$ 162,3 millones","US$ 129,3 millones","US$ 69,9 millones","US$ 49,9 millones","US$ 50,3 millones","US$ 31,2 millones","US$ 28,8 millones","US$ 10,2 millones"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(217,95,2,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Importaciones","legendgroup":"Importaciones","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[0,0],"y":[0.40000000000000002,15.6],"text":"","type":"scatter","mode":"lines","line":{"width":1.3228346456692912,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-3410.660273,-872.63776099999995,-528.42212695000012,-370.34840166999999,-240.65607567400002,-179.58533628799998,-178.75128534200002,-162.186462355,-117.590915,-67.408408638000012,-45.067982999999991,-47.659836640000002,-29.105065239999998,-28.103844230000004,-9.0955010000000005],"y":[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1],"text":["-US$ 3.410,7 millones","-US$ 872,6 millones","-US$ 528,4 millones","-US$ 370,3 millones","-US$ 240,7 millones","-US$ 179,6 millones","-US$ 178,8 millones","-US$ 162,2 millones","-US$ 117,6 millones","-US$ 67,4 millones","-US$ 45,1 millones","-US$ 47,7 millones","-US$ 29,1 millones","-US$ 28,1 millones","-US$ 9,1 millones"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":85,"r":7.9701120797011216,"b":40.647571606475722,"l":139.47696139476969},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402243},"title":{"text":"Principales países ALC por comercio<br><sup>Ingredientes farmacéuticos activos, 2025<\/sup>","font":{"color":"rgba(0,0,0,1)","family":"","size":19.128268991282692},"x":0.5,"xref":"paper","xanchor":"center"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-4140.0008386,4140.0008386],"tickmode":"array","ticktext":["-US$ 4.000 M","-US$ 2.000 M","US$ 0 M","US$ 2.000 M","US$ 4.000 M"],"tickvals":[-4000,-2000,0,2000,4000],"categoryorder":"array","categoryarray":["-US$ 4.000 M","-US$ 2.000 M","US$ 0 M","US$ 2.000 M","US$ 4.000 M"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505608,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919278,"zeroline":false,"anchor":"y","title":{"text":"Millones de USD","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402243}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,15.6],"tickmode":"array","ticktext":["Panamá","El Salvador","Bolivia","Costa Rica","Uruguay","República Dominicana","Guatemala","Paraguay","Ecuador","Perú","Chile","Colombia","Argentina","México","Brasil"],"tickvals":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"categoryorder":"array","categoryarray":["Panamá","El Salvador","Bolivia","Costa Rica","Uruguay","República Dominicana","Guatemala","Paraguay","Ecuador","Perú","Chile","Colombia","Argentina","México","Brasil"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505608,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919278,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402243}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":12.7521793275218},"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"center","yanchor":"top","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402243}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"74ac136e2258":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"},"74accdf46a6":{"yintercept":{}},"74ac2fa86a50":{"x":{},"y":{},"text":{}}},"cur_data":"74ac136e2258","visdat":{"74ac136e2258":["function (y) ","x"],"74accdf46a6":["function (y) ","x"],"74ac2fa86a50":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="resultados-por-país" class="level2">
+<h2 class="anchored" data-anchor-id="resultados-por-país">5. Resultados por país</h2>
+<p>La tabla resume exportaciones, importaciones, balance y comercio total por país para 2025. Puede ordenarse, filtrarse y buscarse desde el navegador.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-fe78610fa2bb918e4f22" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-fe78610fa2bb918e4f22">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"pais":["Brasil","México","Argentina","Colombia","Chile","Perú","Ecuador","Paraguay","Guatemala","República Dominicana","Uruguay","Costa Rica","Bolivia","El Salvador","Panamá","Nicaragua","Barbados","Jamaica","Guyana","Trinidad y Tobago","Surinam","Belice","Bahamas"],"exportaciones_musd":[352.976853,97.360932,99.21832503,21.57703731,18.41785108,13.12459736,3.879067918,0.06470868,11.740422,2.532093973,4.870516,2.65392854,2.09727976,0.7170549,1.07318,0.00344577,0.2843005,0.052566186,0.097230667,0.143664754,0,0.003947705,0.160543],"importaciones_musd":[3763.637126,969.998693,627.64045198,391.92543898,259.073926754,192.709933648,182.63035326,162.251171035,129.331337,69.940502611,49.938499,50.31376518,31.202345,28.82089913,10.168681,7.20104609,4.4854205,4.425641272,4.265920587,3.577206621,2.943618142,0.63428578,0.302386],"balance_musd":[-3410.660273,-872.637761,-528.42212695,-370.34840167,-240.656075674,-179.585336288,-178.751285342,-162.186462355,-117.590915,-67.408408638,-45.067983,-47.65983664,-29.10506524,-28.10384423,-9.095501,-7.19760032,-4.20112,-4.373075086,-4.16868992,-3.433541867,-2.943618142,-0.630338075,-0.141843],"comercio_total_musd":[4116.613979,1067.359625,726.85877701,413.50247629,277.491777834,205.834531008,186.509421178,162.315879715,141.071759,72.472596584,54.809015,52.96769372,33.29962476,29.53795403,11.241861,7.20449186,4.769721,4.478207458,4.363151254,3.720871375,2.943618142,0.638233485,0.462929],"razon_import_export":[10.6625607147107,9.96291503248962,6.32585212248065,18.1640061769908,14.0664578961293,14.6831120499989,47.0809888150043,2507.40968653664,11.0159018985859,27.6216062108213,10.2532255309294,18.958221527698,14.8775311692323,40.1934344636652,9.47528000894538,2089.82203977631,15.7770404906076,84.1917896040622,43.8742293827934,24.8996815252264,"NA",160.672030964826,1.88352030297179]},"columns":[{"id":"pais","name":"País","type":"character","minWidth":180},{"id":"exportaciones_musd","name":"Exportaciones","type":"numeric","format":{"cell":{"digits":1,"separators":true},"aggregated":{"digits":1,"separators":true}},"align":"right"},{"id":"importaciones_musd","name":"Importaciones","type":"numeric","format":{"cell":{"digits":1,"separators":true},"aggregated":{"digits":1,"separators":true}},"align":"right"},{"id":"balance_musd","name":"Balance","type":"numeric","format":{"cell":{"digits":1,"separators":true},"aggregated":{"digits":1,"separators":true}},"align":"right"},{"id":"comercio_total_musd","name":"Comercio total","type":"numeric","format":{"cell":{"digits":1,"separators":true},"aggregated":{"digits":1,"separators":true}},"align":"right"},{"id":"razon_import_export","name":"Importaciones / exportaciones","type":"numeric","format":{"cell":{"digits":1,"separators":true},"aggregated":{"digits":1,"separators":true}},"align":"right"}],"filterable":true,"searchable":true,"defaultSorted":[{"id":"comercio_total_musd","desc":true}],"defaultPageSize":12,"theme":{"borderColor":"#e5e7eb","stripedColor":"#f8fafc","highlightColor":"#f1f5f9","cellPadding":"8px 10px"},"dataKey":"14076bf260646df9d6cc600f79e73124"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="origen-y-destino-regional-del-comercio" class="level2">
+<h2 class="anchored" data-anchor-id="origen-y-destino-regional-del-comercio">6. Origen y destino regional del comercio</h2>
+<p>La composición corresponde a 2025. En exportaciones se muestra la región de destino y en importaciones la región de origen.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-ceb1b7e81eec040a65ea" style="width:100%;height:557px;"></div>
+<script type="application/json" data-for="htmlwidget-ceb1b7e81eec040a65ea">{"x":{"visdat":{"74ac6f933550":["function () ","plotlyVisDat"],"74ac321b3f6b":["function () ","data"],"74ac3574f2c":["function () ","data"],"74ac5352449e":["function () ","data"],"74ac196b7b22":["function () ","data"],"74ac67141ba9":["function () ","data"],"74ac519a3de6":["function () ","data"],"74ac731837f4":["function () ","data"],"74ac3fb3842":["function () ","data"],"74ac59cc63c1":["function () ","data"]},"cur_data":"74ac59cc63c1","attrs":{"74ac321b3f6b":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"América Latina y el Caribe","marker":{"color":"#1B9E77"},"customdata":{},"textposition":"none","hovertemplate":"%{customdata}<extra><\/extra>","inherit":true},"74ac3574f2c":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"América del Norte","marker":{"color":"#7570B3"},"customdata":{},"textposition":"none","hovertemplate":"%{customdata}<extra><\/extra>","inherit":true},"74ac5352449e":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"Europa","marker":{"color":"#D95F02"},"customdata":{},"textposition":"none","hovertemplate":"%{customdata}<extra><\/extra>","inherit":true},"74ac196b7b22":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"Asia central","marker":{"color":"#E6AB02"},"customdata":{},"textposition":"none","hovertemplate":"%{customdata}<extra><\/extra>","inherit":true},"74ac67141ba9":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"Asia oriental y el Pacífico","marker":{"color":"#E7298A"},"customdata":{},"textposition":"none","hovertemplate":"%{customdata}<extra><\/extra>","inherit":true},"74ac519a3de6":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"Asia meridional","marker":{"color":"#66A61E"},"customdata":{},"textposition":"none","hovertemplate":"%{customdata}<extra><\/extra>","inherit":true},"74ac731837f4":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"Oriente Medio, Norte de África, Afganistán y Pakistán","marker":{"color":"#A6761D"},"customdata":{},"textposition":"none","hovertemplate":"%{customdata}<extra><\/extra>","inherit":true},"74ac3fb3842":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"África al sur del Sahara","marker":{"color":"#1F78B4"},"customdata":{},"textposition":"none","hovertemplate":"%{customdata}<extra><\/extra>","inherit":true},"74ac59cc63c1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"No clasificada","marker":{"color":"#999999"},"customdata":{},"textposition":"none","hovertemplate":"%{customdata}<extra><\/extra>","inherit":true}},"layout":{"margin":{"b":120,"l":115,"t":85,"r":35},"barmode":"stack","title":{"text":"Composición regional del comercio: América Latina y el Caribe","x":0.5,"xanchor":"center"},"xaxis":{"domain":[0,1],"automargin":true,"title":"Participación del flujo total","range":[0,1],"tickformat":".0%"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","categoryorder":"array","categoryarray":["Exportaciones","Importaciones"],"type":"category"},"legend":{"orientation":"h","x":0.5,"xanchor":"center","y":-0.25},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[0.27497896689270784,0.033276163761829042],"y":["Exportaciones","Importaciones"],"type":"bar","orientation":"h","name":"América Latina y el Caribe","marker":{"color":"#1B9E77","line":{"color":"rgba(31,119,180,1)"}},"customdata":["<b>Destino regional:<\/b> América Latina y el Caribe<br><b>Participación:<\/b> 27,5%<br><b>Valor:<\/b> US$ 174,1 millones","<b>Origen regional:<\/b> América Latina y el Caribe<br><b>Participación:<\/b> 3,3%<br><b>Valor:<\/b> US$ 231,2 millones"],"textposition":["none","none"],"hovertemplate":["%{customdata}<extra><\/extra>","%{customdata}<extra><\/extra>"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.18709052925138839,0.070301681754144696],"y":["Exportaciones","Importaciones"],"type":"bar","orientation":"h","name":"América del Norte","marker":{"color":"#7570B3","line":{"color":"rgba(255,127,14,1)"}},"customdata":["<b>Destino regional:<\/b> América del Norte<br><b>Participación:<\/b> 18,7%<br><b>Valor:<\/b> US$ 118,4 millones","<b>Origen regional:<\/b> América del Norte<br><b>Participación:<\/b> 7,0%<br><b>Valor:<\/b> US$ 488,4 millones"],"textposition":["none","none"],"hovertemplate":["%{customdata}<extra><\/extra>","%{customdata}<extra><\/extra>"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.22909077366274438,0.26936815927691077],"y":["Exportaciones","Importaciones"],"type":"bar","orientation":"h","name":"Europa","marker":{"color":"#D95F02","line":{"color":"rgba(44,160,44,1)"}},"customdata":["<b>Destino regional:<\/b> Europa<br><b>Participación:<\/b> 22,9%<br><b>Valor:<\/b> US$ 145,0 millones","<b>Origen regional:<\/b> Europa<br><b>Participación:<\/b> 26,9%<br><b>Valor:<\/b> US$ 1.871,4 millones"],"textposition":["none","none"],"hovertemplate":["%{customdata}<extra><\/extra>","%{customdata}<extra><\/extra>"],"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.00054323078201660502,0.00038919827993296743],"y":["Exportaciones","Importaciones"],"type":"bar","orientation":"h","name":"Asia central","marker":{"color":"#E6AB02","line":{"color":"rgba(214,39,40,1)"}},"customdata":["<b>Destino regional:<\/b> Asia central<br><b>Participación:<\/b> 0,1%<br><b>Valor:<\/b> US$ 0,3 millones","<b>Origen regional:<\/b> Asia central<br><b>Participación:<\/b> 0,0%<br><b>Valor:<\/b> US$ 2,7 millones"],"textposition":["none","none"],"hovertemplate":["%{customdata}<extra><\/extra>","%{customdata}<extra><\/extra>"],"error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.23793593166691945,0.47296757708181386],"y":["Exportaciones","Importaciones"],"type":"bar","orientation":"h","name":"Asia oriental y el Pacífico","marker":{"color":"#E7298A","line":{"color":"rgba(148,103,189,1)"}},"customdata":["<b>Destino regional:<\/b> Asia oriental y el Pacífico<br><b>Participación:<\/b> 23,8%<br><b>Valor:<\/b> US$ 150,6 millones","<b>Origen regional:<\/b> Asia oriental y el Pacífico<br><b>Participación:<\/b> 47,3%<br><b>Valor:<\/b> US$ 3.285,9 millones"],"textposition":["none","none"],"hovertemplate":["%{customdata}<extra><\/extra>","%{customdata}<extra><\/extra>"],"error_y":{"color":"rgba(148,103,189,1)"},"error_x":{"color":"rgba(148,103,189,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.031350132941874234,0.14747016458695741],"y":["Exportaciones","Importaciones"],"type":"bar","orientation":"h","name":"Asia meridional","marker":{"color":"#66A61E","line":{"color":"rgba(140,86,75,1)"}},"customdata":["<b>Destino regional:<\/b> Asia meridional<br><b>Participación:<\/b> 3,1%<br><b>Valor:<\/b> US$ 19,8 millones","<b>Origen regional:<\/b> Asia meridional<br><b>Participación:<\/b> 14,7%<br><b>Valor:<\/b> US$ 1.024,5 millones"],"textposition":["none","none"],"hovertemplate":["%{customdata}<extra><\/extra>","%{customdata}<extra><\/extra>"],"error_y":{"color":"rgba(140,86,75,1)"},"error_x":{"color":"rgba(140,86,75,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.01443960311142599,0.0029704970202465036],"y":["Exportaciones","Importaciones"],"type":"bar","orientation":"h","name":"Oriente Medio, Norte de África, Afganistán y Pakistán","marker":{"color":"#A6761D","line":{"color":"rgba(227,119,194,1)"}},"customdata":["<b>Destino regional:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Participación:<\/b> 1,4%<br><b>Valor:<\/b> US$ 9,1 millones","<b>Origen regional:<\/b> Oriente Medio, Norte de África, Afganistán y Pakistán<br><b>Participación:<\/b> 0,3%<br><b>Valor:<\/b> US$ 20,6 millones"],"textposition":["none","none"],"hovertemplate":["%{customdata}<extra><\/extra>","%{customdata}<extra><\/extra>"],"error_y":{"color":"rgba(227,119,194,1)"},"error_x":{"color":"rgba(227,119,194,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.011439085683352624,0.0029437138247299733],"y":["Exportaciones","Importaciones"],"type":"bar","orientation":"h","name":"África al sur del Sahara","marker":{"color":"#1F78B4","line":{"color":"rgba(127,127,127,1)"}},"customdata":["<b>Destino regional:<\/b> África al sur del Sahara<br><b>Participación:<\/b> 1,1%<br><b>Valor:<\/b> US$ 7,2 millones","<b>Origen regional:<\/b> África al sur del Sahara<br><b>Participación:<\/b> 0,3%<br><b>Valor:<\/b> US$ 20,5 millones"],"textposition":["none","none"],"hovertemplate":["%{customdata}<extra><\/extra>","%{customdata}<extra><\/extra>"],"error_y":{"color":"rgba(127,127,127,1)"},"error_x":{"color":"rgba(127,127,127,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.01313174600757038,0.00031284441343483606],"y":["Exportaciones","Importaciones"],"type":"bar","orientation":"h","name":"No clasificada","marker":{"color":"#999999","line":{"color":"rgba(188,189,34,1)"}},"customdata":["<b>Destino regional:<\/b> No clasificada<br><b>Participación:<\/b> 1,3%<br><b>Valor:<\/b> US$ 8,3 millones","<b>Origen regional:<\/b> No clasificada<br><b>Participación:<\/b> 0,0%<br><b>Valor:<\/b> US$ 2,2 millones"],"textposition":["none","none"],"hovertemplate":["%{customdata}<extra><\/extra>","%{customdata}<extra><\/extra>"],"error_y":{"color":"rgba(188,189,34,1)"},"error_x":{"color":"rgba(188,189,34,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="comercio-intrarregional" class="level2">
+<h2 class="anchored" data-anchor-id="comercio-intrarregional">7. Comercio intrarregional</h2>
+<p>La tabla presenta, para 2025, qué proporción de las exportaciones de cada país se dirige a un país de la región y cuál es su principal destino dentro de ALC.</p>
+<p>Las columnas permiten distinguir la intensidad del comercio intrarregional y el peso del principal socio regional:</p>
+<ul>
+<li><strong>País</strong>: país exportador de ALC.</li>
+<li><strong>% exportado hacia ALC</strong>: proporción de las exportaciones totales de la categoría que el país destina a otros países de ALC.</li>
+<li><strong>Exportaciones a ALC, miles de USD</strong>: valor de esas exportaciones intrarregionales.</li>
+<li><strong>Principal destino dentro de ALC</strong>: país de ALC que recibe el mayor flujo exportado por ese país.</li>
+<li><strong>% hacia principal destino</strong>: proporción de las exportaciones totales de la categoría que corresponde al flujo hacia ese principal destino intrarregional.</li>
+</ul>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-2934de9a2f7143ad0de1" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-2934de9a2f7143ad0de1">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"pais":["Paraguay","Belice","Bolivia","Costa Rica","Panamá","Nicaragua","Trinidad y Tobago","Ecuador","Barbados","Jamaica","República Dominicana","Guyana","Guatemala","Uruguay","El Salvador","Argentina","Perú","Colombia","Chile","Brasil","México","Bahamas","Surinam"],"proporcion_exportaciones_lac":[1,1,1,0.997832394537646,0.997499953409493,0.996227258348642,0.992201726806284,0.949738080352941,0.909108496115905,0.899451122438292,0.881759205150954,0.801712519363875,0.761282090200846,0.649569983960632,0.546986918295935,0.546084149511872,0.388955696694988,0.294915118724425,0.239486452618228,0.185845616907917,0.139590128410028,9.34329120547143e-05,"NA"],"exportaciones_lac_1000usd":[64.70868,3.947705,2097.27976,2648.17587,1070.497,3.43277,142.544417,3684.098518,258.46,47.280715,2232.697169,77.951043,8937.773,3163.741,392.21965,54181.55464,5104.88691,6363.39452,4410.82582,65599.201,13590.625,0.015,0],"principal_destino_lac":["Perú","Trinidad y Tobago","Ecuador","México","Ecuador","Costa Rica","San Vicente y las Granadinas","Venezuela","San Vicente y las Granadinas","Barbados","Haití","Trinidad y Tobago","El Salvador","Brasil","Guatemala","Chile","Bolivia","México","Bolivia","Ecuador","Guatemala","Jamaica","Sin exportaciones intrarregionales"],"proporcion_principal_destino_lac":[0.766707804888,1,0.969840694977192,0.260952391732447,0.961777148288265,0.996227258348642,0.268555709913372,0.379828126536041,0.329981832603179,0.813179274600596,0.758004044662682,0.501259412321012,0.206880297829158,0.276700661695804,0.351382216340757,0.311029063841474,0.146042712581927,0.157234395587185,0.0677900665271315,0.0412470729348363,0.0512539054165998,9.34329120547143e-05,"NA"],"exportaciones_principal_destino_lac_1000usd":[49.61265,3.947705,2034.02726,692.549,1032.16,3.43277,38.58199,1473.3791,93.814,42.745733,1919.337473,48.737787,2428.862,1347.675,251.96034,30859.78275,1916.7518,3392.65242,1248.54735,14559.262,4990.128,0.015,0],"exportaciones_totales_1000usd":[64.70868,3.947705,2097.27976,2653.92854,1073.18,3.44577,143.664754,3879.067918,284.3005,52.566186,2532.093973,97.230667,11740.422,4870.516,717.0549,99218.32503,13124.59736,21577.03731,18417.85108,352976.853,97360.932,160.543,0]},"columns":[{"id":"pais","name":"País","type":"character","minWidth":180},{"id":"proporcion_exportaciones_lac","name":"% exportado hacia ALC","type":"numeric","format":{"cell":{"digits":1,"percent":true},"aggregated":{"digits":1,"percent":true}},"align":"right"},{"id":"exportaciones_lac_1000usd","name":"Exportaciones a ALC, miles de USD","type":"numeric","format":{"cell":{"digits":0,"separators":true},"aggregated":{"digits":0,"separators":true}},"align":"right"},{"id":"principal_destino_lac","name":"Principal destino dentro de ALC","type":"character","minWidth":220},{"id":"proporcion_principal_destino_lac","name":"% hacia principal destino","type":"numeric","format":{"cell":{"digits":1,"percent":true},"aggregated":{"digits":1,"percent":true}},"align":"right"},{"id":"exportaciones_principal_destino_lac_1000usd","name":"Exportaciones al principal destino, miles de USD","type":"numeric","show":false,"format":{"cell":{"digits":0,"separators":true},"aggregated":{"digits":0,"separators":true}},"align":"right"},{"id":"exportaciones_totales_1000usd","name":"Exportaciones totales, miles de USD","type":"numeric","show":false,"format":{"cell":{"digits":0,"separators":true},"aggregated":{"digits":0,"separators":true}},"align":"right"}],"filterable":true,"searchable":true,"defaultSorted":[{"id":"proporcion_exportaciones_lac","desc":true}],"defaultPageSize":12,"theme":{"borderColor":"#e5e7eb","stripedColor":"#f8fafc","highlightColor":"#f1f5f9","cellPadding":"8px 10px"},"dataKey":"229f743d66ddad09da3b17191864f557"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<section id="principales-flujos-intrarregionales" class="level3">
+<h3 class="anchored" data-anchor-id="principales-flujos-intrarregionales">Principales flujos intrarregionales</h3>
+<p>El diagrama Sankey resume los principales flujos intrarregionales. Se muestran los 30 flujos de mayor valor para <strong>Ingredientes farmacéuticos activos</strong>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="htmlwidget-c8c54fcfadce23871283" style="width:100%;height:502px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-c8c54fcfadce23871283">{"x":{"visdat":{"74ac37682d22":["function () ","plotlyVisDat"]},"cur_data":"74ac37682d22","attrs":{"74ac37682d22":{"arrangement":"fixed","domain":{"y":[0,0.88]},"node":{"label":["Exp: Brasil","Exp: Argentina","Exp: México","Exp: Guatemala","Exp: Colombia","Exp: Perú","Exp: Bolivia","Exp: República Dominicana","Exp: Ecuador","Exp: Uruguay","Exp: Chile","Imp: Ecuador","Imp: Chile","Imp: Argentina","Imp: Colombia","Imp: Guatemala","Imp: México","Imp: República Dominicana","Imp: Venezuela","Imp: Haití","Imp: Brasil","Imp: Paraguay","Imp: Bolivia","Imp: Perú","Imp: El Salvador","Imp: Uruguay","Imp: Costa Rica","Imp: Honduras"],"x":[0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999],"y":[0.040000000000000001,0.2934137975686143,0.51538780908158199,0.57297017641533476,0.60732099305665932,0.63542461386601201,0.66342461386601193,0.69142461386601195,0.71942461386601197,0.747424613866012,0.77542461386601191,0.040000000000000001,0.20167289177565464,0.360606619799484,0.41675402648976922,0.45734827268146178,0.4963628128749179,0.53067545786889314,0.56121605476444414,0.58546605476444413,0.60971605476444413,0.63396605476444412,0.65821605476444411,0.68246605476444411,0.7067160547644441,0.7309660547644441,0.75521605476444409,0.77946605476444408],"pad":8,"thickness":22,"line":{"color":"rgba(80,80,80,0.35)","width":0.5},"hovertemplate":"%{label}<extra><\/extra>"},"link":{"source":[1,1,0,0,0,0,2,0,0,2,4,0,0,0,3,3,0,2,6,7,5,0,0,8,2,5,3,9,10,4],"target":[12,11,11,13,12,14,15,17,16,14,16,15,21,23,24,17,19,20,11,19,22,25,18,18,26,12,27,20,22,18],"value":[30.859782749999997,22.616185000000002,14.559261999999999,12.587921,6.2521710000000006,5.2060079999999997,4.9901279999999995,3.8127209999999998,3.6868810000000001,3.4582229999999998,3.3926524200000001,3.2755810000000003,3.2617640000000003,3.10562,2.4288620000000001,2.3152150000000002,2.2196920000000002,2.1217979999999996,2.0340272599999998,1.9193374730000001,1.9167517999999999,1.837974,1.6018779999999999,1.4733791000000001,1.433743,1.4064950800000002,1.3990509999999998,1.347675,1.2485473499999999,1.1744576500000001],"customdata":["Exp: Argentina<br>Imp: Chile<br>Valor: 30,9 millones USD","Exp: Argentina<br>Imp: Ecuador<br>Valor: 22,6 millones USD","Exp: Brasil<br>Imp: Ecuador<br>Valor: 14,6 millones USD","Exp: Brasil<br>Imp: Argentina<br>Valor: 12,6 millones USD","Exp: Brasil<br>Imp: Chile<br>Valor: 6,3 millones USD","Exp: Brasil<br>Imp: Colombia<br>Valor: 5,2 millones USD","Exp: México<br>Imp: Guatemala<br>Valor: 5,0 millones USD","Exp: Brasil<br>Imp: República Dominicana<br>Valor: 3,8 millones USD","Exp: Brasil<br>Imp: México<br>Valor: 3,7 millones USD","Exp: México<br>Imp: Colombia<br>Valor: 3,5 millones USD","Exp: Colombia<br>Imp: México<br>Valor: 3,4 millones USD","Exp: Brasil<br>Imp: Guatemala<br>Valor: 3,3 millones USD","Exp: Brasil<br>Imp: Paraguay<br>Valor: 3,3 millones USD","Exp: Brasil<br>Imp: Perú<br>Valor: 3,1 millones USD","Exp: Guatemala<br>Imp: El Salvador<br>Valor: 2,4 millones USD","Exp: Guatemala<br>Imp: República Dominicana<br>Valor: 2,3 millones USD","Exp: Brasil<br>Imp: Haití<br>Valor: 2,2 millones USD","Exp: México<br>Imp: Brasil<br>Valor: 2,1 millones USD","Exp: Bolivia<br>Imp: Ecuador<br>Valor: 2,0 millones USD","Exp: República Dominicana<br>Imp: Haití<br>Valor: 1,9 millones USD","Exp: Perú<br>Imp: Bolivia<br>Valor: 1,9 millones USD","Exp: Brasil<br>Imp: Uruguay<br>Valor: 1,8 millones USD","Exp: Brasil<br>Imp: Venezuela<br>Valor: 1,6 millones USD","Exp: Ecuador<br>Imp: Venezuela<br>Valor: 1,5 millones USD","Exp: México<br>Imp: Costa Rica<br>Valor: 1,4 millones USD","Exp: Perú<br>Imp: Chile<br>Valor: 1,4 millones USD","Exp: Guatemala<br>Imp: Honduras<br>Valor: 1,4 millones USD","Exp: Uruguay<br>Imp: Brasil<br>Valor: 1,3 millones USD","Exp: Chile<br>Imp: Bolivia<br>Valor: 1,2 millones USD","Exp: Colombia<br>Imp: Venezuela<br>Valor: 1,2 millones USD"],"hovertemplate":"%{customdata}<extra><\/extra>"},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"sankey"}},"layout":{"height":520,"margin":{"b":20,"l":20,"t":80,"r":20},"title":{"text":"Principales flujos intrarregionales ALC<br><sup>Ingredientes farmacéuticos activos, 2025<\/sup>","x":0.5,"xanchor":"center"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"arrangement":"fixed","domain":{"y":[0,0.88]},"node":{"label":["Exp: Brasil","Exp: Argentina","Exp: México","Exp: Guatemala","Exp: Colombia","Exp: Perú","Exp: Bolivia","Exp: República Dominicana","Exp: Ecuador","Exp: Uruguay","Exp: Chile","Imp: Ecuador","Imp: Chile","Imp: Argentina","Imp: Colombia","Imp: Guatemala","Imp: México","Imp: República Dominicana","Imp: Venezuela","Imp: Haití","Imp: Brasil","Imp: Paraguay","Imp: Bolivia","Imp: Perú","Imp: El Salvador","Imp: Uruguay","Imp: Costa Rica","Imp: Honduras"],"x":[0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999,0.98999999999999999],"y":[0.040000000000000001,0.2934137975686143,0.51538780908158199,0.57297017641533476,0.60732099305665932,0.63542461386601201,0.66342461386601193,0.69142461386601195,0.71942461386601197,0.747424613866012,0.77542461386601191,0.040000000000000001,0.20167289177565464,0.360606619799484,0.41675402648976922,0.45734827268146178,0.4963628128749179,0.53067545786889314,0.56121605476444414,0.58546605476444413,0.60971605476444413,0.63396605476444412,0.65821605476444411,0.68246605476444411,0.7067160547644441,0.7309660547644441,0.75521605476444409,0.77946605476444408],"pad":8,"thickness":22,"line":{"color":"rgba(80,80,80,0.35)","width":0.5},"hovertemplate":"%{label}<extra><\/extra>"},"link":{"source":[1,1,0,0,0,0,2,0,0,2,4,0,0,0,3,3,0,2,6,7,5,0,0,8,2,5,3,9,10,4],"target":[12,11,11,13,12,14,15,17,16,14,16,15,21,23,24,17,19,20,11,19,22,25,18,18,26,12,27,20,22,18],"value":[30.859782749999997,22.616185000000002,14.559261999999999,12.587921,6.2521710000000006,5.2060079999999997,4.9901279999999995,3.8127209999999998,3.6868810000000001,3.4582229999999998,3.3926524200000001,3.2755810000000003,3.2617640000000003,3.10562,2.4288620000000001,2.3152150000000002,2.2196920000000002,2.1217979999999996,2.0340272599999998,1.9193374730000001,1.9167517999999999,1.837974,1.6018779999999999,1.4733791000000001,1.433743,1.4064950800000002,1.3990509999999998,1.347675,1.2485473499999999,1.1744576500000001],"customdata":["Exp: Argentina<br>Imp: Chile<br>Valor: 30,9 millones USD","Exp: Argentina<br>Imp: Ecuador<br>Valor: 22,6 millones USD","Exp: Brasil<br>Imp: Ecuador<br>Valor: 14,6 millones USD","Exp: Brasil<br>Imp: Argentina<br>Valor: 12,6 millones USD","Exp: Brasil<br>Imp: Chile<br>Valor: 6,3 millones USD","Exp: Brasil<br>Imp: Colombia<br>Valor: 5,2 millones USD","Exp: México<br>Imp: Guatemala<br>Valor: 5,0 millones USD","Exp: Brasil<br>Imp: República Dominicana<br>Valor: 3,8 millones USD","Exp: Brasil<br>Imp: México<br>Valor: 3,7 millones USD","Exp: México<br>Imp: Colombia<br>Valor: 3,5 millones USD","Exp: Colombia<br>Imp: México<br>Valor: 3,4 millones USD","Exp: Brasil<br>Imp: Guatemala<br>Valor: 3,3 millones USD","Exp: Brasil<br>Imp: Paraguay<br>Valor: 3,3 millones USD","Exp: Brasil<br>Imp: Perú<br>Valor: 3,1 millones USD","Exp: Guatemala<br>Imp: El Salvador<br>Valor: 2,4 millones USD","Exp: Guatemala<br>Imp: República Dominicana<br>Valor: 2,3 millones USD","Exp: Brasil<br>Imp: Haití<br>Valor: 2,2 millones USD","Exp: México<br>Imp: Brasil<br>Valor: 2,1 millones USD","Exp: Bolivia<br>Imp: Ecuador<br>Valor: 2,0 millones USD","Exp: República Dominicana<br>Imp: Haití<br>Valor: 1,9 millones USD","Exp: Perú<br>Imp: Bolivia<br>Valor: 1,9 millones USD","Exp: Brasil<br>Imp: Uruguay<br>Valor: 1,8 millones USD","Exp: Brasil<br>Imp: Venezuela<br>Valor: 1,6 millones USD","Exp: Ecuador<br>Imp: Venezuela<br>Valor: 1,5 millones USD","Exp: México<br>Imp: Costa Rica<br>Valor: 1,4 millones USD","Exp: Perú<br>Imp: Chile<br>Valor: 1,4 millones USD","Exp: Guatemala<br>Imp: Honduras<br>Valor: 1,4 millones USD","Exp: Uruguay<br>Imp: Brasil<br>Valor: 1,3 millones USD","Exp: Chile<br>Imp: Bolivia<br>Valor: 1,2 millones USD","Exp: Colombia<br>Imp: Venezuela<br>Valor: 1,2 millones USD"],"hovertemplate":"%{customdata}<extra><\/extra>"},"type":"sankey","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+</section>
+<section id="productos-exportados-por-país-de-origen" class="level2">
+<h2 class="anchored" data-anchor-id="productos-exportados-por-país-de-origen">8. Productos exportados por país de origen</h2>
+<p>Cada grupo de la tabla corresponde a un producto HS07, dentro de la categoría <strong>Ingredientes farmacéuticos activos</strong>. Puede buscarse, filtrarse y agruparse por código de producto. Dentro de cada producto, las columnas muestran:</p>
+<ul>
+<li><strong>País exportador</strong>: país de ALC que registra exportaciones del producto.</li>
+<li><strong>Exportaciones, miles de USD</strong>: valor exportado por el país en ese producto, en 2025.</li>
+<li><strong>% de la exportación regional</strong>: proporción del país en las exportaciones regionales de ALC de ese producto.</li>
+<li><strong>RCA</strong>: índice de ventaja comparativa revelada de Balassa (RCA). Valores mayores que 1 indican que el producto pesa más en las exportaciones del país que en las exportaciones mundiales. El índice mide especialización exportadora y por sí solo no acredita producción local.</li>
+</ul>
+<p>Para concentrar la tabla en productos y países con mayor relevancia comercial o especialización relativa, se muestran sólo las filas donde el país tiene <strong>RCA &gt; 1</strong> o exportaciones del producto superiores a <strong>US$ 1 millón</strong>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-369549f8f32e0c756efe" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-369549f8f32e0c756efe">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"product":["291821","291822","291823","291823","291823","292241","292242","292242","292320","292320","292320","292320","292320","292390","292390","292390","292419","292419","292419","292419","292429","292429","292429","293229","293229","293359","293359","293359","293369","293369","293500","293621","293621","293624","293625","293626","293627","293627","293628","293628","293628","293628","293629","293629","293690","293690","293690","293690","293690","293719","293721","293721","293729","293890","293890","293890","293890","293920","293930","293930","293959","293991","293999","294110","294140","294190","294190","294190","294190"],"description_full":["Acids: carboxylic acids, (with phenol function but without other oxygen function), salicylic acid and its salts","Acids: carboxylic acids, (with phenol function but without other oxygen function), o-acetylsalicylic acid, its salts and esters","Acids: carboxylic acids, (with phenol function but without other oxygen function), other esters of salicylic acid and its salts n.e.c. in item no. 2918.2","Acids: carboxylic acids, (with phenol function but without other oxygen function), other esters of salicylic acid and its salts n.e.c. in item no. 2918.2","Acids: carboxylic acids, (with phenol function but without other oxygen function), other esters of salicylic acid and its salts n.e.c. in item no. 2918.2","Amino-acids, other than those containing more than one kind of oxygen function, and their esters: lysine and its esters: salts thereof","Amino-acids, other than those containing more than one kind of oxygen function, and their esters: glutamic acid and its esters: salts thereof","Amino-acids, other than those containing more than one kind of oxygen function, and their esters: glutamic acid and its esters: salts thereof","Lecithins and other phosphoaminolipids, whether or not chemically defined","Lecithins and other phosphoaminolipids, whether or not chemically defined","Lecithins and other phosphoaminolipids, whether or not chemically defined","Lecithins and other phosphoaminolipids, whether or not chemically defined","Lecithins and other phosphoaminolipids, whether or not chemically defined","Quaternary ammonium salts and hydroxides: whether or not chemically defined n.e.c. in heading no. 2923","Quaternary ammonium salts and hydroxides: whether or not chemically defined n.e.c. in heading no. 2923","Quaternary ammonium salts and hydroxides: whether or not chemically defined n.e.c. in heading no. 2923","Acyclic amides (including acyclic carbamates) and their derivatives: salts thereof, other than meprobamate (INN), fluoroacetamide (ISO), monocrotophos (ISO) or phosphamidon (ISO)","Acyclic amides (including acyclic carbamates) and their derivatives: salts thereof, other than meprobamate (INN), fluoroacetamide (ISO), monocrotophos (ISO) or phosphamidon (ISO)","Acyclic amides (including acyclic carbamates) and their derivatives: salts thereof, other than meprobamate (INN), fluoroacetamide (ISO), monocrotophos (ISO) or phosphamidon (ISO)","Acyclic amides (including acyclic carbamates) and their derivatives: salts thereof, other than meprobamate (INN), fluoroacetamide (ISO), monocrotophos (ISO) or phosphamidon (ISO)","Cyclic amides (including cyclic carbamates) and their derivatives: other than the derivatives and salts of ureines, 2-acetamidobenzoic acid (N-acetylanthancillic acid), and ethinamate S","Cyclic amides (including cyclic carbamates) and their derivatives: other than the derivatives and salts of ureines, 2-acetamidobenzoic acid (N-acetylanthancillic acid), and ethinamate S","Cyclic amides (including cyclic carbamates) and their derivatives: other than the derivatives and salts of ureines, 2-acetamidobenzoic acid (N-acetylanthancillic acid), and ethinamate S","Heterocyclic compounds with oxygen hetero-atom(s) only: lactones, other than coumarin, methylcoumarins and ethylcoumarins","Heterocyclic compounds with oxygen hetero-atom(s) only: lactones, other than coumarin, methylcoumarins and ethylcoumarins","Heterocyclic compounds: containing a pyrimidine ring (whether or not hydrogenated) or piperazine ring in the structure, (other than malonylurea and its derivatives, loprazolam, mecloqualone, methaqualone, zipeprol, and salts thereof) n.e.c. in 2933.5","Heterocyclic compounds: containing a pyrimidine ring (whether or not hydrogenated) or piperazine ring in the structure, (other than malonylurea and its derivatives, loprazolam, mecloqualone, methaqualone, zipeprol, and salts thereof) n.e.c. in 2933.5","Heterocyclic compounds: containing a pyrimidine ring (whether or not hydrogenated) or piperazine ring in the structure, (other than malonylurea and its derivatives, loprazolam, mecloqualone, methaqualone, zipeprol, and salts thereof) n.e.c. in 2933.5","Heterocyclic compounds: containing an unfused triazine ring (whether or not hydrogenated) in the structure, others excluding melamine","Heterocyclic compounds: containing an unfused triazine ring (whether or not hydrogenated) in the structure, others excluding melamine","Sulphonamides","Vitamins: vitamins A and their derivatives, unmixed","Vitamins: vitamins A and their derivatives, unmixed","Vitamins: D- or DL-pantothenic acid (vitamin B3 or vitamin B5) and its derivatives, unmixed","Vitamins: vitamin B6 and its derivatives, unmixed","Vitamins: vitamin B12 and its derivatives, unmixed","Vitamins: vitamin C and its derivatives, unmixed","Vitamins: vitamin C and its derivatives, unmixed","Vitamins: vitamin E and its derivatives, unmixed","Vitamins: vitamin E and its derivatives, unmixed","Vitamins: vitamin E and its derivatives, unmixed","Vitamins: vitamin E and its derivatives, unmixed","Vitamins: n.e.c. in item no. 2936.2, and their derivatives, unmixed","Vitamins: n.e.c. in item no. 2936.2, and their derivatives, unmixed","Vitamins: n.e.c. in heading no. 2936, including natural concentrates","Vitamins: n.e.c. in heading no. 2936, including natural concentrates","Vitamins: n.e.c. in heading no. 2936, including natural concentrates","Vitamins: n.e.c. in heading no. 2936, including natural concentrates","Vitamins: n.e.c. in heading no. 2936, including natural concentrates","Polypeptide hormones, protein hormones and glycoprotein hormones, their derivatives and structural analogues: other than somatotropin, (its derivatives and structural anaologues) and insulin and its salts","Steroidal hormones, their derivatives and structural analogues: cortisone, hydrocortisone, prednisone (dehydrocortisone) and prednisolone (dehydrohydrocortisone)","Steroidal hormones, their derivatives and structural analogues: cortisone, hydrocortisone, prednisone (dehydrocortisone) and prednisolone (dehydrohydrocortisone)","Steroidal hormones, their derivatives and structural analogues: other than cortisone, hydrocortisone, prednisone (dehydrocortisone), prednisolone (dehydrohydrocortisone), halogenated derivatives of corticosteroidal hormones, oestrogen and progestogens","Glycosides: natural or reproduced by synthesis, other than rutoside (rutin) and its derivatives","Glycosides: natural or reproduced by synthesis, other than rutoside (rutin) and its derivatives","Glycosides: natural or reproduced by synthesis, other than rutoside (rutin) and its derivatives","Glycosides: natural or reproduced by synthesis, other than rutoside (rutin) and its derivatives","Alkaloids, vegetable: of cinchona and their derivatives: salts thereof","Alkaloids, vegetable: caffeine and its salts","Alkaloids, vegetable: caffeine and its salts","Alkaloids vegetable: theophylline and aminophylline (theophylline-ethylenediamine) and their derivatives: salts thereof, other than fenetylline","Alkaloids, vegetable: natural or reproduced by synthesis, and their salts, esters and other derivatives n.e.c. in heading no. 2939.1, 2939.2, 2939.3, 2939.4, 2939.5, 2939.6, 2939.7","Alkaloids, vegetable: natural or reproduced by synthesis, and their salts, esters and other derivatives n.e.c. in heading no. 2939","Antibiotics: penicillins and their derivatives with a penicillanic acid structure: salts thereof","Antibiotics: chloramphenicol and its derivatives: salts thereof","Antibiotics: n.e.c. in heading no. 2941","Antibiotics: n.e.c. in heading no. 2941","Antibiotics: n.e.c. in heading no. 2941","Antibiotics: n.e.c. in heading no. 2941"],"exp_country_name":["Guatemala","Ecuador","México","Brasil","Guatemala","Brasil","Brasil","Perú","Argentina","Brasil","México","Bolivia","Costa Rica","México","Brasil","República Dominicana","Brasil","México","Uruguay","Bahamas","Brasil","Guatemala","Chile","México","Brasil","México","Brasil","Colombia","México","Brasil","Brasil","Ecuador","Colombia","Colombia","Guatemala","Guatemala","Brasil","Ecuador","México","Brasil","Colombia","Panamá","Panamá","Barbados","Colombia","Chile","México","Brasil","Panamá","Uruguay","Guatemala","Jamaica","México","Chile","Perú","Brasil","México","Guatemala","México","Colombia","Uruguay","Perú","Brasil","Brasil","Colombia","Brasil","Colombia","México","Guatemala"],"exports_1000usd":[138.892,492.095,9137.987,1024.871,209.213,29083.129,130190.311,4011.13467,98857.91075,56892.643,4609.847,2095.414,1808.18874,2576.475,1636.338,971.815977,16781.76,3522.803,2373.498,158.891,7154.069,2895.779,1025.00643,3389.954,1344.123,15508.563,4010.885,1254.10157,4554.353,1954.406,5336.782,1487.5931,1081.85213,669.12453,379.187,256.603,2768.685,1138.18517,4911.413,4830.732,2100.53784,280.65,674.906,279.484,2285.44353,1980.97746,1726.506,1032.426,78.727,1639.101,292.438,52.224757,31950.207,13268.27483,3968.51845,2925.668,1203.36,91.454,7699.13,4432.74208,47.475,1363.39998,7586.554,1265.498,334.92384,71437.734,4323.45797,2914.135,1448.444],"rca_balassa":[1.48743341417065,5.59480440515124,1.29243988422205,0.275489818061887,1.25605454771526,1.01726829472768,5.07422725989269,0.605127175853513,22.4038975614561,3.22121396006744,0.137332536761587,4.26372772236173,1.57682629457232,0.075940711444624,0.0916638884974162,1.32067763082742,0.387578565512658,0.0428089002131164,1.69283610669986,1.88819712422314,0.0774984774005082,0.7006303484288,0.0350831728683467,0.0565384221143976,0.0426054761680924,0.0202991142154444,0.00997751227224661,0.0216681059683859,0.0709129874592801,0.0578349563538401,0.0416536357050421,1.53068883046353,0.823827481500085,1.37217930224246,1.76838361421119,1.14885080707926,0.168964266372247,0.651890733579733,0.0739925649976107,0.138315580417429,0.417729212712173,1.67981473920406,3.89249580306433,6.38450768741218,0.970760973622501,0.382778377279555,0.0555555171709769,0.0631385447565161,1.0064623168401,0.0391588748083288,1.79127347004767,3.02262860775254,0.583891786280306,1.96040732928364,0.718317089524474,0.136812151420238,0.0296086543569044,3.15053550168596,0.490241458473971,3.72583446848991,1.18381623937376,54.0131723842908,0.575276232917009,0.0570027613326088,1.24013986471822,0.690094161605676,0.290080211233555,0.0148120039050602,0.312511409275668],"producto_hs07":["291821 — Acids: carboxylic acids, (with phenol function but without other oxygen function), salicylic acid and its salts","291822 — Acids: carboxylic acids, (with phenol function but without other oxygen function), o-acetylsalicylic acid, its salts and esters","291823 — Acids: carboxylic acids, (with phenol function but without other oxygen function), other esters of salicylic acid and its salts n.e.c. in item no. 2918.2","291823 — Acids: carboxylic acids, (with phenol function but without other oxygen function), other esters of salicylic acid and its salts n.e.c. in item no. 2918.2","291823 — Acids: carboxylic acids, (with phenol function but without other oxygen function), other esters of salicylic acid and its salts n.e.c. in item no. 2918.2","292241 — Amino-acids, other than those containing more than one kind of oxygen function, and their esters: lysine and its esters: salts thereof","292242 — Amino-acids, other than those containing more than one kind of oxygen function, and their esters: glutamic acid and its esters: salts thereof","292242 — Amino-acids, other than those containing more than one kind of oxygen function, and their esters: glutamic acid and its esters: salts thereof","292320 — Lecithins and other phosphoaminolipids, whether or not chemically defined","292320 — Lecithins and other phosphoaminolipids, whether or not chemically defined","292320 — Lecithins and other phosphoaminolipids, whether or not chemically defined","292320 — Lecithins and other phosphoaminolipids, whether or not chemically defined","292320 — Lecithins and other phosphoaminolipids, whether or not chemically defined","292390 — Quaternary ammonium salts and hydroxides: whether or not chemically defined n.e.c. in heading no. 2923","292390 — Quaternary ammonium salts and hydroxides: whether or not chemically defined n.e.c. in heading no. 2923","292390 — Quaternary ammonium salts and hydroxides: whether or not chemically defined n.e.c. in heading no. 2923","292419 — Acyclic amides (including acyclic carbamates) and their derivatives: salts thereof, other than meprobamate (INN), fluoroacetamide (ISO), monocrotophos (ISO) or phosphamidon (ISO)","292419 — Acyclic amides (including acyclic carbamates) and their derivatives: salts thereof, other than meprobamate (INN), fluoroacetamide (ISO), monocrotophos (ISO) or phosphamidon (ISO)","292419 — Acyclic amides (including acyclic carbamates) and their derivatives: salts thereof, other than meprobamate (INN), fluoroacetamide (ISO), monocrotophos (ISO) or phosphamidon (ISO)","292419 — Acyclic amides (including acyclic carbamates) and their derivatives: salts thereof, other than meprobamate (INN), fluoroacetamide (ISO), monocrotophos (ISO) or phosphamidon (ISO)","292429 — Cyclic amides (including cyclic carbamates) and their derivatives: other than the derivatives and salts of ureines, 2-acetamidobenzoic acid (N-acetylanthancillic acid), and ethinamate S","292429 — Cyclic amides (including cyclic carbamates) and their derivatives: other than the derivatives and salts of ureines, 2-acetamidobenzoic acid (N-acetylanthancillic acid), and ethinamate S","292429 — Cyclic amides (including cyclic carbamates) and their derivatives: other than the derivatives and salts of ureines, 2-acetamidobenzoic acid (N-acetylanthancillic acid), and ethinamate S","293229 — Heterocyclic compounds with oxygen hetero-atom(s) only: lactones, other than coumarin, methylcoumarins and ethylcoumarins","293229 — Heterocyclic compounds with oxygen hetero-atom(s) only: lactones, other than coumarin, methylcoumarins and ethylcoumarins","293359 — Heterocyclic compounds: containing a pyrimidine ring (whether or not hydrogenated) or piperazine ring in the structure, (other than malonylurea and its derivatives, loprazolam, mecloqualone, methaqualone, zipeprol, and salts thereof) n.e.c. in 2933.5","293359 — Heterocyclic compounds: containing a pyrimidine ring (whether or not hydrogenated) or piperazine ring in the structure, (other than malonylurea and its derivatives, loprazolam, mecloqualone, methaqualone, zipeprol, and salts thereof) n.e.c. in 2933.5","293359 — Heterocyclic compounds: containing a pyrimidine ring (whether or not hydrogenated) or piperazine ring in the structure, (other than malonylurea and its derivatives, loprazolam, mecloqualone, methaqualone, zipeprol, and salts thereof) n.e.c. in 2933.5","293369 — Heterocyclic compounds: containing an unfused triazine ring (whether or not hydrogenated) in the structure, others excluding melamine","293369 — Heterocyclic compounds: containing an unfused triazine ring (whether or not hydrogenated) in the structure, others excluding melamine","293500 — Sulphonamides","293621 — Vitamins: vitamins A and their derivatives, unmixed","293621 — Vitamins: vitamins A and their derivatives, unmixed","293624 — Vitamins: D- or DL-pantothenic acid (vitamin B3 or vitamin B5) and its derivatives, unmixed","293625 — Vitamins: vitamin B6 and its derivatives, unmixed","293626 — Vitamins: vitamin B12 and its derivatives, unmixed","293627 — Vitamins: vitamin C and its derivatives, unmixed","293627 — Vitamins: vitamin C and its derivatives, unmixed","293628 — Vitamins: vitamin E and its derivatives, unmixed","293628 — Vitamins: vitamin E and its derivatives, unmixed","293628 — Vitamins: vitamin E and its derivatives, unmixed","293628 — Vitamins: vitamin E and its derivatives, unmixed","293629 — Vitamins: n.e.c. in item no. 2936.2, and their derivatives, unmixed","293629 — Vitamins: n.e.c. in item no. 2936.2, and their derivatives, unmixed","293690 — Vitamins: n.e.c. in heading no. 2936, including natural concentrates","293690 — Vitamins: n.e.c. in heading no. 2936, including natural concentrates","293690 — Vitamins: n.e.c. in heading no. 2936, including natural concentrates","293690 — Vitamins: n.e.c. in heading no. 2936, including natural concentrates","293690 — Vitamins: n.e.c. in heading no. 2936, including natural concentrates","293719 — Polypeptide hormones, protein hormones and glycoprotein hormones, their derivatives and structural analogues: other than somatotropin, (its derivatives and structural anaologues) and insulin and its salts","293721 — Steroidal hormones, their derivatives and structural analogues: cortisone, hydrocortisone, prednisone (dehydrocortisone) and prednisolone (dehydrohydrocortisone)","293721 — Steroidal hormones, their derivatives and structural analogues: cortisone, hydrocortisone, prednisone (dehydrocortisone) and prednisolone (dehydrohydrocortisone)","293729 — Steroidal hormones, their derivatives and structural analogues: other than cortisone, hydrocortisone, prednisone (dehydrocortisone), prednisolone (dehydrohydrocortisone), halogenated derivatives of corticosteroidal hormones, oestrogen and progestogens","293890 — Glycosides: natural or reproduced by synthesis, other than rutoside (rutin) and its derivatives","293890 — Glycosides: natural or reproduced by synthesis, other than rutoside (rutin) and its derivatives","293890 — Glycosides: natural or reproduced by synthesis, other than rutoside (rutin) and its derivatives","293890 — Glycosides: natural or reproduced by synthesis, other than rutoside (rutin) and its derivatives","293920 — Alkaloids, vegetable: of cinchona and their derivatives: salts thereof","293930 — Alkaloids, vegetable: caffeine and its salts","293930 — Alkaloids, vegetable: caffeine and its salts","293959 — Alkaloids vegetable: theophylline and aminophylline (theophylline-ethylenediamine) and their derivatives: salts thereof, other than fenetylline","293991 — Alkaloids, vegetable: natural or reproduced by synthesis, and their salts, esters and other derivatives n.e.c. in heading no. 2939.1, 2939.2, 2939.3, 2939.4, 2939.5, 2939.6, 2939.7","293999 — Alkaloids, vegetable: natural or reproduced by synthesis, and their salts, esters and other derivatives n.e.c. in heading no. 2939","294110 — Antibiotics: penicillins and their derivatives with a penicillanic acid structure: salts thereof","294140 — Antibiotics: chloramphenicol and its derivatives: salts thereof","294190 — Antibiotics: n.e.c. in heading no. 2941","294190 — Antibiotics: n.e.c. in heading no. 2941","294190 — Antibiotics: n.e.c. in heading no. 2941","294190 — Antibiotics: n.e.c. in heading no. 2941"],"share_product":[0.694225157513716,0.920939695915386,0.871746740852642,0.097770762208831,0.0199585259744847,0.95716103233163,0.962846213426732,0.0296650787519371,0.598809557025118,0.344614387400638,0.0279231112521116,0.012692498957391,0.0109526965541016,0.393327454671681,0.24980512542235,0.14835847607397,0.714169129556957,0.149917359806757,0.101007224550058,0.00676180848519074,0.565169536704654,0.228765766143584,0.0809752336974094,0.563924977209008,0.223597291332302,0.719130433299458,0.18598431511445,0.0581525577473316,0.587174282019426,0.251973648029579,0.84088216779375,0.361261956142352,0.262727769267396,0.607127939714868,0.331912276719773,0.588943486938189,0.475194944714815,0.195348997424182,0.358473873394936,0.352585134130009,0.153313911030783,0.0204840628487747,0.121981143791777,0.0505133722199846,0.273356203468837,0.236939775809267,0.206503078825215,0.123485900228092,0.00941634021930577,0.683709243392529,0.620105039141302,0.110740857835268,0.981387626609203,0.605126105786903,0.180992189727802,0.133430917459023,0.0548816300528595,0.875778062934518,0.583386980520689,0.33588262796942,0.826733685353257,1,0.977125017661282,0.765124850673678,0.842364121675703,0.889634281163281,0.0538412433865919,0.0362905463370067,0.0180378822870455]},"columns":[{"id":"product","name":"Código HS07","type":"character","show":false},{"id":"description_full","name":"Descripción","type":"character","show":false},{"id":"exp_country_name","name":"País exportador","type":"character","minWidth":180},{"id":"exports_1000usd","name":"Exportaciones, miles de USD","type":"numeric","format":{"cell":{"digits":0,"separators":true},"aggregated":{"digits":0,"separators":true}},"align":"right"},{"id":"rca_balassa","name":"RCA","type":"numeric","format":{"cell":{"digits":2,"separators":true},"aggregated":{"digits":2,"separators":true}},"align":"right"},{"id":"producto_hs07","name":"Producto HS07","type":"character","minWidth":360},{"id":"share_product","name":"% de la exportación regional","type":"numeric","format":{"cell":{"digits":1,"percent":true},"aggregated":{"digits":1,"percent":true}},"align":"right"}],"groupBy":["producto_hs07"],"filterable":true,"searchable":true,"defaultSorted":[{"id":"exports_1000usd","desc":true}],"defaultPageSize":20,"highlight":true,"bordered":true,"striped":true,"theme":{"borderColor":"#e5e7eb","stripedColor":"#f8fafc","highlightColor":"#f1f5f9","cellPadding":"8px 10px"},"dataKey":"329b81c0f9ea2ffddea2060b0babdac8"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="notas-metodológicas" class="level2">
+<h2 class="anchored" data-anchor-id="notas-metodológicas">Notas metodológicas</h2>
+<ul>
+<li><p><a href="https://comtradeplus.un.org/">UN Comtrade</a> publica los valores anuales en dólares corrientes. Usamos el Sistema Armonizado 2007 a seis dígitos.</p></li>
+<li><p>Cada economía informa sus exportaciones e importaciones por separado. Las primeras suelen valorarse FOB y las segundas CIF. El saldo incluye estas diferencias y depende de la cobertura de cada año.</p></li>
+<li><p>Las exportaciones pueden incluir reexportaciones, especialmente en centros logísticos como Panamá.</p></li>
+<li><p>Otra limitación relevante es que, para esta categoría, la clasificación HS07 no permite distinguir si los productos exportados o importados tienen uso final en medicina humana o animal.</p></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Elaboración OPS/CEPAL, con datos de UN Comtrade.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Dashboard OPS/CEPAL</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

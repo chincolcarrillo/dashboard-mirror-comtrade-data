@@ -1,0 +1,31 @@
+---
+title: "Cómo interpretar las cifras de comercio"
+---
+
+## Fuente y alcance
+
+Usamos las estadísticas anuales de mercancías de [UN Comtrade](https://comtradeplus.un.org/) en dólares corrientes. Las variaciones combinan cambios de precios, cantidades y tipos de cambio. La cobertura también cambia cuando se incorporan o revisan declaraciones. Mundo representa la suma de economías con datos disponibles, sin sumar nuevamente la Unión Europea como bloque.
+
+Para mantener la clasificación sanitaria de OPS, seleccionamos subpartidas de seis dígitos del Sistema Armonizado 2007 (H3). El equipo convierte los códigos declarados a HS 2007 mediante una tabla de equivalencias con ajustes manuales. Los datos de revisiones sin equivalencias se excluyen. Cuando una subpartida se divide o se fusiona, la correspondencia puede perder precisión. La categoría conjunta de dispositivos suma sus subcategorías una sola vez.
+
+Las regiones parten de la clasificación del Banco Mundial. Aruba, Curazao, las Islas Turcas y Caicos, las Islas Vírgenes Británicas y Sint Maarten quedan fuera de ALC. El código 490 se asigna a Asia oriental y el Pacífico como aproximación geográfica. Las áreas sin correspondencia se incluyen en «No clasificada».
+
+## Totales y socios
+
+Cada economía aporta sus exportaciones e importaciones con el socio Mundo. El saldo es la diferencia entre ambas. Incluye el comercio entre países de ALC. Las declaraciones de los dos socios pueden diferir, por lo que esos flujos no necesariamente se compensan en el saldo regional.
+
+Las barras de origen y destino se calculan sobre el valor desglosado por socio. El diagrama de flujos intrarregionales toma solo las exportaciones hacia otras economías de ALC. El detalle puede diferir del total publicado por confidencialidad, cobertura o redondeo.
+
+La ausencia de una economía en un año no implica que haya dejado de comerciar. Si hay información de ambos flujos para el país y el año, pero una categoría aparece en una sola dirección, se toma cero registrado en la otra para calcular el saldo.
+
+## Comparación con BACI
+
+BACI reconcilia las declaraciones de ambos socios y aproxima los valores de importación a FOB. Aquí se conserva el valor principal publicado por Comtrade. Las exportaciones suelen valorarse FOB y las importaciones CIF, que incluye flete y seguro hasta la frontera de destino. Hay excepciones nacionales, como las que explica Naciones Unidas en sus [criterios de valoración](https://uncomtrade.org/docs/trade-valuation/).
+
+Para comparar las fuentes conviene mantener fijos año, producto, flujo y conjunto de países. Una diferencia puede reflejar cobertura, conversión de nomenclatura, valoración o revisión de las estadísticas.
+
+## Especialización exportadora
+
+El índice de Balassa divide la participación del producto en las exportaciones del país por su participación en las exportaciones mundiales. Los denominadores usan el total de exportaciones de mercancías que publica Comtrade, incluidas las ajenas a salud. La tabla muestra pares con índice superior a uno o exportaciones superiores a un millón de dólares.
+
+Una exportación puede ser una reexportación, en especial en centros logísticos como Panamá. El índice por sí solo no identifica fabricación nacional. Salvo en vacunas humanas, la clasificación tampoco permite separar con precisión usos humanos y veterinarios en muchas categorías.
